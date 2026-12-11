@@ -42,7 +42,7 @@ POP_MIN, POP_MAX = 9, 22                                          # each FS run 
 MAX_ITER = 8                                                     # iterations; each = exploration + exploitation + vertical crossover
 LB, UB = 0.0, 1.0                                                 # search-space bounds (one dimension per candidate feature)
 BIN_THRESHOLD = 0.5                                               # position > 0.5  ->  feature selected
-ELITE_POOL = 5                                                    # the 5 fittest goshawks form the elite pool (Eq. 8)
+ELITE_POOL = 3                                                    # the 5 fittest goshawks form the elite pool (Eq. 8)
 ELITE_MEAN_PROB = 0.10                                            # 10 %: guide = mean of the elites, else one random elite
 R0 = 0.02                                                         # exploitation step size R = R0 (1 - t/T) (Eq. 6)
 
