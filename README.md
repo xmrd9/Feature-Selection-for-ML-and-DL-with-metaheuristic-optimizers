@@ -74,8 +74,8 @@ Fitness values are cached, and the validation of the new subsets of a population
 |---|---|---|
 | **PSO-GA** | every individual makes a binary-PSO move (sigmoid transfer) and the PSO-moved individual immediately goes through a GA step: tournament-selected mate among the personal bests, uniform crossover, bit-flip mutation. Both candidates are evaluated, the better one is kept (no separate PSO and GA phases) | inertia 0.9 -> 0.4, c1 = c2 = 2, v_max 4; tournament 3, crossover 0.9, mutation 0.05 |
 | **GKSO** | four phases, each followed by boundary check, evaluation and greedy replacement: hunting, moving (toward the best), parabolic foraging, self-protection | m = 1.5, beta 1.2 -> 0.2 |
-| **IGKSO** | opposition-based learning every K iterations; the population is split into a superior and an inferior group (fitness + cosine similarity to the best, dynamic sizes); superior group: enhanced moving (SBX, adaptive step s1); inferior group: enhanced foraging (subspace mask); then self-protection whose formula is chosen by the diversity measure nVOL, with the stagnation term U | K = 8, N_max = 0.5 N, n = 2 N1, LIM = 1e-6, SBX eta = 1 |
-| **EH-NGO** | elite-guided exploration (guide = mean of the 5 fittest with prob. 10 %, else one random elite), exploitation (R = 0.02 (1 - t/T)), vertical crossover of two dimensions; out-of-bounds coordinates are guided toward the global best | elite pool 5, p(mean) 0.1 |
+| **IGKSO** | opposition-based learning every K iterations; the population is split into a superior and an inferior group (fitness + cosine similarity to the best, dynamic sizes); superior group: enhanced moving (SBX, adaptive step s1); inferior group: enhanced foraging (subspace mask); then self-protection whose formula is chosen by the diversity measure nVOL, with the stagnation term U | K = 4, N_max = 0.5 N, n = 2 N1, LIM = 0.17, SBX eta = 1 |
+| **EH-NGO** | elite-guided exploration (guide = mean of the 5 fittest with prob. 10 %, else one random elite), exploitation (R = 0.02 (1 - t/T)), vertical crossover of two dimensions; out-of-bounds coordinates are guided toward the global best | elite pool 3, p(mean) 0.1 |
 
 
 
