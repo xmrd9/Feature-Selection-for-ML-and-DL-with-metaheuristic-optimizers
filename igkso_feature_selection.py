@@ -40,7 +40,7 @@ CV_SPLITS = 3                                                     # TimeSeriesSp
 FS_SEED = 42                                                      # random seed of the validation models inside FS
 POP_MIN, POP_MAX = 9, 22                                          # each FS run draws its population size from this range
 MAX_ITER = 8                                                     # iterations; 2 evaluated steps each (+ OBL every K_OBL)
-K_OBL = 8                                                         # opposition-based learning every 8 iterations
+K_OBL = 4                                                         # opposition-based learning every 8 iterations
 N_MAX_FRAC = 0.5                                                  # N_max = 0.5 * N (upper size of the superior group)
 POOL_FACTOR = 2                                                   # the n = 2 * N1 fittest sharks enter the dual selection
 LIM = 0.17                                                        # nVOL below this = population has collapsed
