@@ -33,7 +33,7 @@ models (Logistic Regression, Decision Tree, Random Forest, SVM, GRU, LSTM) are e
    batch 64, gradient clipping 5, threshold 0.5; every row is fed as a sequence of length 1).
 3. **Metrics**: accuracy, precision, recall, F1 (positive class = 1). Precision / recall / F1 are **not evaluated for a ticker whose test set has no positives**
    (they are NaN and skipped when averaging); accuracy is always evaluated.
-4. **Per seed**: every metric is averaged over the tickers (NaN skipped). With seeds 0..29 this gives 30 values per model and metric;
+4. **Per seed**: every metric is averaged over the tickers (NaN skipped). With seeds 0-29 this gives 30 values per model and metric;
    the report shows their **mean and standard deviation** (sample std, n-1).
 
 ## Baseline (`models_per_ticker.py`)
@@ -65,7 +65,7 @@ Fitness values are cached, and the validation of the new subsets of a population
 1. *Stage 1*: the 30 FS runs.
 2. *Stage 2*: the **final subset** = the most frequent features over the 30 subsets. A feature counts as frequent if it was selected in >= 50 % of the runs; the subset size is then forced into **9-22**
    (too few frequent features: add the next most frequent; too many: keep the most frequent; ties: fitness-weighted frequency, then column order).
-3. *Stage 3*: the final subset (+ `day`, `month`, `year`) is tested with **30 random seeds (0..29)** on all six models (ML and DL), per ticker.
+3. *Stage 3*: the final subset (+ `day`, `month`, `year`) is tested with **30 random seeds ** on all six models (ML and DL), per ticker.
    
 
 ### The four optimisers
