@@ -1,4 +1,4 @@
-# Feature selection with metaheuristics for per-ticker extreme-drop classification
+# Feature selection with metaheuristics for extreme-drop classification
 
 This repository compares **feature-selection algorithms** on a financial time-series classification task
 (`Target_Extreme_Drop`, 10 tickers, 25 technical-indicator candidates). A separate model is trained **for every ticker**, and six
@@ -38,7 +38,7 @@ models (Logistic Regression, Decision Tree, Random Forest, SVM, GRU, LSTM) are e
 
 ## Baseline (`models_per_ticker.py`)
 
-Trains and tests all six models on **all** 25 candidate features plus `day`, `month`, `year`, per ticker, for seeds 0..29. DT / RF use the `_mxm` features, the rest `_std`.
+Trains and tests all six models on **all** 25 candidate features plus `day`, `month`, `year`, per ticker, for seeds 0-29. DT / RF use the `_mxm` features, the rest `_std`.
 
 ## Feature selection (`*_feature_selection.py`)
 
@@ -56,7 +56,7 @@ Fitness values are cached, and the validation of the new subsets of a population
 
 **Runs and fairness.**
 
-* **30 independent FS runs** (population initialisation seed = run index 0..29), 15 iterations each, no test data is touched.
+* **30 independent FS runs** (population initialisation seed = run index 0-29), 15 iterations each, no test data is touched.
 * The population size of run *r* is a random integer in **[9, 22]** drawn from a stream seeded by *r* only, so run *r* has the **same size in every script**.
 * All scripts use the same objective, the same size limits, the same seeds and the same final protocol.
 
